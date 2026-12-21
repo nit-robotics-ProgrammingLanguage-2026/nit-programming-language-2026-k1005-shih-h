@@ -1,5 +1,7 @@
 #include <stdio.h>
 
+#define ITEM_COUNT 5
+
 typedef struct {
     int id;
     int price;
@@ -8,25 +10,31 @@ typedef struct {
 
 int main(void)
 {
-    Item items[5];
-    int i;
-    for (i = 0; i < 5; i++)
+    Item items[ITEM_COUNT];
+    Item *item_ptr = items;
+
+    for (int index = 0; index < ITEM_COUNT; index++)
     {
-        scanf("%d %d %d", &items[i].id, &items[i].price, &items[i].qty);
+        Item *current = item_ptr + index;
+        if (scanf("%d %d %d", &current->id, &current->price, &current->qty) != 3)
+        {
+            return 1;
+        }
     }
 
     int total = 0;
-    int max_val = items[0].price * items[0].qty;
-    int max_id = items[0].id;
+    int max_val = item_ptr->price * item_ptr->qty;
+    int max_id = item_ptr->id;
 
-    for (i = 0; i < 5; i++)
+    for (int index = 0; index < ITEM_COUNT; index++)
     {
-        int val = items[i].price * items[i].qty;
+        Item *current = item_ptr + index;
+        int val = current->price * current->qty;
         total += val;
         if (val > max_val)
         {
             max_val = val;
-            max_id = items[i].id;
+            max_id = current->id;
         }
     }
 
