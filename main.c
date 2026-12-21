@@ -11,34 +11,33 @@ typedef struct {
 int main(void)
 {
     Item items[ITEM_COUNT];
-    Item *current = items;
-
-    /* 5件の商品データをポインタ経由で読み込み、合計金額と最大在庫金額の商品を求める */
-    long long total_amount = 0;
-    long long max_stock_value = 0;
-    int best_id = 0;
+    Item *item_ptr = items;
 
     for (int index = 0; index < ITEM_COUNT; index++)
     {
-        Item *item_ptr = current + index;
-
-        if (scanf("%d %d %d", &item_ptr->id, &item_ptr->price, &item_ptr->qty) != 3)
+        Item *current = item_ptr + index;
+        if (scanf("%d %d %d", &current->id, &current->price, &current->qty) != 3)
         {
             return 1;
         }
+    }
 
-        long long stock_value = (long long)item_ptr->price * (long long)item_ptr->qty;
-        total_amount += stock_value;
+    int total = 0;
+    int max_val = item_ptr->price * item_ptr->qty;
+    int max_id = item_ptr->id;
 
-        if (index == 0 || stock_value > max_stock_value)
+    for (int index = 0; index < ITEM_COUNT; index++)
+    {
+        Item *current = item_ptr + index;
+        int val = current->price * current->qty;
+        total += val;
+        if (val > max_val)
         {
-            max_stock_value = stock_value;
-            best_id = item_ptr->id;
+            max_val = val;
+            max_id = current->id;
         }
     }
 
-    /* 元の入出力仕様に合わせて合計金額と最大在庫金額の商品 ID を出力する */
-    printf("%lld %d\n", total_amount, best_id);
-
+    printf("total=%d max_id=%d\n", total, max_id);
     return 0;
 }
